@@ -86,7 +86,14 @@ function element(tag, className, text) {
 
 function projectVisual(project) {
   const visual = element("div", "project-visual " + project.visual);
-  if (project.visual === "metrics") {
+  if (project.visual === "dashboard") {
+    const image = element("img", "project-thumbnail");
+    image.src = project.image;
+    image.alt = project.imageAlt;
+    image.width = 1920;
+    image.height = 1080;
+    visual.append(image);
+  } else if (project.visual === "metrics") {
     const metrics = element("div", "visual-metrics");
     for (const [value, label] of [["11,695", "Enrolments"], ["4,101", "Completions"]]) {
       const item = element("div");
@@ -153,12 +160,61 @@ function openProject(project, trigger) {
   dialogTitle.textContent = project.title;
   dialogKicker.textContent = project.context;
   dialogContent.replaceChildren();
+  dialog.classList.toggle("case-study-dialog", project.visual === "dashboard");
   for (const [label, detail] of Object.entries(project.details)) {
     const group = element("section");
-    group.append(element("h3", "", label), element("p", "", detail));
+    group.append(element("h3", "", label));
+    if (Array.isArray(detail)) {
+      const list = element("ul", "case-study-list");
+      detail.forEach(item => list.append(element("li", "", item)));
+      group.append(list);
+    } else if (detail.kind === "table") {
+      const table = element("table", "case-study-table");
+      const caption = element("caption", "sr-only", label);
+      const head = element("thead");
+      const headings = element("tr");
+      detail.columns.forEach(column => {
+        const th = element("th", "", column);
+        th.scope = "col";
+        headings.append(th);
+      });
+      head.append(headings);
+      const body = element("tbody");
+      detail.rows.forEach(([metric, value]) => {
+        const row = element("tr");
+        const th = element("th", "", metric);
+        th.scope = "row";
+        row.append(th, element("td", "", value));
+        body.append(row);
+      });
+      table.append(caption, head, body);
+      group.append(table);
+    } else if (detail.kind === "dashboard") {
+      const figure = element("figure", "case-study-figure");
+      const image = element("img");
+      image.src = project.image;
+      image.alt = project.imageAlt;
+      image.width = 1920;
+      image.height = 1080;
+      const link = element("a", "text-link", "Open full-size dashboard ↗");
+      link.href = project.image;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const caption = element("figcaption", "", detail.caption);
+      figure.append(image, caption, link);
+      group.append(figure);
+    } else if (detail.kind === "code") {
+      const pre = element("pre", "case-study-code");
+      pre.tabIndex = 0;
+      pre.append(element("code", "", detail.code));
+      group.append(pre);
+    } else {
+      group.append(element("p", "", detail));
+    }
     dialogContent.append(group);
   }
   dialog.showModal();
+  dialog.scrollTop = 0;
   closeButton.focus();
 }
 closeButton.addEventListener("click", () => dialog.close());

@@ -8,7 +8,7 @@ requests.
 ## 1. Open the website locally
 
 1. Extract the ZIP into a folder on your computer.
-2. Open the extracted `Samuel_Victor_Okon_Portfolio` folder.
+2. Open the extracted `dataanalystportfolio` folder.
 3. Double-click `index.html` to open it in Chrome, Edge, Firefox or another
    modern browser. Keep the folders and files together.
 4. If you prefer a local server, open a terminal in the folder and run
@@ -18,7 +18,7 @@ requests.
 ## 2. File structure
 
 ```
-Samuel_Victor_Okon_Portfolio/
+dataanalystportfolio/
 ├── index.html            # Page content and section structure
 ├── style.css             # Theme, spacing, layouts, responsive design
 ├── projects.js           # Editable project records and detail content
@@ -26,7 +26,8 @@ Samuel_Victor_Okon_Portfolio/
 ├── README.md             # Instructions and publication checklist
 └── assets/
     ├── images/
-    │   └── samuel-victor-okon.jpg
+    │   ├── samuel-victor-okon.jpg
+    │   └── apex_sql_sales_dashboard.png
     ├── documents/
     │   └── Samuel_Victor_Okon_Data_Analyst_CV.pdf
     └── certificates/
@@ -95,6 +96,8 @@ The ALX certificate cards state their issue and completion dates as read from th
 The site has not been published. If you do not want public access yet, keep
 the files local until you have reviewed and approved every asset.
 
-## Verification performed during preparation
+## SQL case study update
+The first project is the supplied independent Retail Sales and Profitability Analysis Using SQL case study. It is visible under All projects and SQL, and uses the original full-size dashboard image. The project detail dialog includes the documented methodology, KPI table, findings, data-quality checks, SQL example and fictional-data disclosure. Other project records are unchanged.
 
-Source files were checked for JavaScript syntax, correct filter data, unique HTML IDs, valid local asset and navigation references, and photo/PDF integrity. The browser executable failed to launch in the preparation environment, so full rendered and interactive browser testing remains to be completed using the checklist above. No live site has been published.
+## Verification performed for this update
+JavaScript syntax, project filter and modal-rendering logic (including focus restoration), exact KPI content, relative asset paths, unchanged other project records and supplied dashboard image bytes were checked. Desktop/mobile rendered-browser testing could not be completed because the local Chromium executable is unavailable. Use the browser checklist before publishing; native Escape and focus trapping are provided by the existing dialog implementation.
