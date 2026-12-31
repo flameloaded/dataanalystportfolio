@@ -1,7 +1,7 @@
 # Samuel Victor Okon — Data Analyst Portfolio
 
 A responsive, static portfolio built from the supplied CV, photograph and three
-ALX certificates. It uses plain HTML, CSS and JavaScript with no package
+ALX certificates, plus the Microsoft Azure Fundamentals (AZ-900) credential supplied by the portfolio owner. It uses plain HTML, CSS and JavaScript with no package
 installation, backend, framework, build step, paid template or external asset
 requests.
 
@@ -54,6 +54,7 @@ Samuel_Victor_Okon_Portfolio/
   Explore AI Academy training are the same programme or separate entries.
   They are displayed separately because the CV and certificate describe them
   differently. The certificate details match the visible issuer/date text.
+- [ ] Add the AZ-900 issue date and approved credential link when available.
 - [ ] Supply redacted public copies of each certificate if you wish to display
   certificate previews and functional View Certificate links. Do not upload
   the certificate originals. See `assets/certificates/README.txt`.
@@ -61,8 +62,7 @@ Samuel_Victor_Okon_Portfolio/
 - [ ] Make sure project screenshots, CV and contact links are approved before
   creating a public repository.
 
-The certificate cards state their issue and completion dates as read from the
-provided images. Nothing in the website claims independent authentication.
+The ALX certificate cards state their issue and completion dates as read from the provided images. AZ-900 is listed from the portfolio owner’s information; its issue date and certificate file were not provided. Nothing in the website claims independent authentication.
 
 ## 4. Test in your browser
 

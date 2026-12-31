@@ -16,5 +16,6 @@ To enable a View Certificate link safely:
 5. Add a thumbnail only if the redacted copy is explicitly approved for sharing.
 6. Include a separate download link only if you intend to allow downloading.
 
-Credential details on this site are transcriptions of the supplied certificates,
-not an independent verification of authenticity.
+Credential details on this site are based on the supplied certificates and
+portfolio-owner information. The AZ-900 issue date and certificate file have
+not been provided. No credential has been independently authenticated.
